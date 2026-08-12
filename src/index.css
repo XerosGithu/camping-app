@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --forest: #16261c;
+  --forest-deep: #0e1b13;
+  --canvas: #f2ecdd;
+  --canvas-dim: #e8dfc8;
+  --surface: #ffffff;
+  --cream: #f2ecdd;
+  --amber: #e2a33d;
+  --amber-soft: #f0c374;
+  --moss: #6b8f71;
+  --clay: #a85c32;
+  --ink: #20241d;
+  --ink-soft: #4a4f43;
+  --line: rgba(32, 36, 29, 0.14);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Public Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+:root[data-theme='dark'] {
+  --canvas: #141b16;
+  --canvas-dim: #1b2420;
+  --surface: #1c2620;
+  --amber: #e6ab49;
+  --amber-soft: #f2c67c;
+  --moss: #82a888;
+  --clay: #c67e4f;
+  --ink: #ece7d8;
+  --ink-soft: #a7af9f;
+  --line: rgba(236, 231, 216, 0.14);
+}
+
+body {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
