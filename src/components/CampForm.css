@@ -1,0 +1,168 @@
+.camp-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.camp-form * {
+  box-sizing: border-box;
+}
+
+.camp-form__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 18px;
+  color: var(--ink);
+}
+
+.camp-form__image-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.camp-form__preview {
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  background-color: var(--canvas-dim);
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 6px;
+}
+
+.camp-form__upload-btn {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--canvas);
+  transition: background 150ms ease;
+}
+
+.camp-form__upload-btn:hover {
+  background: var(--canvas-dim);
+}
+
+.camp-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.camp-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.camp-form__field input,
+.camp-form__field select {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 400;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 150ms ease;
+  color: var(--ink);
+  background: var(--canvas);
+  width: 100%;
+}
+
+.camp-form__field input:focus,
+.camp-form__field select:focus {
+  border-color: var(--amber);
+}
+
+.camp-form__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.camp-form__checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--amber);
+}
+
+.camp-form__error {
+  display: block;
+  font-size: 13px;
+  font-style: normal;
+  color: var(--clay);
+  margin-bottom: 12px;
+}
+
+.camp-form__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.camp-form__cancel {
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 150ms ease;
+}
+
+.camp-form__cancel:hover {
+  background: var(--canvas-dim);
+}
+
+.camp-form__submit {
+  flex: 1;
+  background: var(--amber);
+  color: var(--forest-deep);
+  border: none;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.camp-form__submit:hover:not(:disabled) {
+  background: var(--amber-soft);
+  transform: translateY(-1px);
+}
+
+.camp-form__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .camp-form__row { grid-template-columns: 1fr; }
+}

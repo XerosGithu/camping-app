@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import BookingModal from '../components/BookingModal.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
-import { apiFetch } from '../utils/api.js'
+import { apiFetch, resolveImageUrl } from '../utils/api.js'
 import './Search.css'
 
 import cedar from '../assets/images/camps/Cedar.jpg'
@@ -15,16 +15,21 @@ import stargazer from '../assets/images/camps/Stargazer.jpg'
 import aspen from '../assets/images/camps/Aspen.jpg'
 import lakeside from '../assets/images/camps/Lakeside.jpg'
 
-// Maps each seeded camp's id (server/camps.js) to its photo.
-const CAMP_IMAGES = {
-  1: cedar,       // Cedar Hollow Tent Site
-  2: whispering,  // Whispering Pines Cabin
-  3: riverside,   // Riverside RV Pad #4
-  4: golden,      // Golden Meadow Yurt
-  5: pinecrest,   // Pinecrest Backcountry Tent
-  6: stargazer,   // Stargazer Cabin
-  7: aspen,       // Aspen Grove RV Site
-  8: lakeside,    // Lakeside Yurt Retreat
+// Fallback photos for the original seeded camps, keyed by name (matched by
+// server/seed.js), used only until an admin uploads a real image for them.
+const FALLBACK_IMAGES_BY_NAME = {
+  'Cedar Hollow Tent Site': cedar,
+  'Whispering Pines Cabin': whispering,
+  'Riverside RV Pad #4': riverside,
+  'Golden Meadow Yurt': golden,
+  'Pinecrest Backcountry Tent': pinecrest,
+  'Stargazer Cabin': stargazer,
+  'Aspen Grove RV Site': aspen,
+  'Lakeside Yurt Retreat': lakeside,
+}
+
+function campPhoto(camp) {
+  return resolveImageUrl(camp.imageUrl) || FALLBACK_IMAGES_BY_NAME[camp.name] || null
 }
 
 const TYPE_FILTERS = ['All', 'Tent', 'Cabin', 'RV', 'Yurt']
@@ -148,7 +153,7 @@ function Search() {
       <main className="results">
         {error && (
           <div className="state-message">
-            [Error 500] we have acknowledged the issue and are working on a fix. Please try again later.
+            Couldn't reach the server. Make sure the backend is running on port 5000.
           </div>
         )}
 
@@ -165,7 +170,7 @@ function Search() {
               <article className="camp-card" key={camp.id}>
                 <div
                   className={`camp-card__photo camp-card__photo--${camp.type.toLowerCase()}`}
-                  style={CAMP_IMAGES[camp.id] ? { backgroundImage: `url(${CAMP_IMAGES[camp.id]})` } : undefined}
+                  style={campPhoto(camp) ? { backgroundImage: `url(${campPhoto(camp)})` } : undefined}
                 >
                   <span className="camp-card__type">{camp.type}</span>
                 </div>
@@ -179,10 +184,10 @@ function Search() {
                     </span>
                     <button
                       className="camp-card__rent"
-                      disabled={isRequested}
+                      disabled={isRequested || !camp.available}
                       onClick={() => handleRentClick(camp)}
                     >
-                      {isRequested ? 'Requested ✓' : 'Rent'}
+                      {!camp.available ? 'Unavailable' : isRequested ? 'Requested ✓' : 'Rent'}
                     </button>
                   </div>
                 </div>

@@ -55,6 +55,12 @@ function Admin() {
                   {b.nights} night{b.nights === 1 ? '' : 's'} · arriving {b.arrivalDate}
                 </p>
                 <p className="booking-card__meta">{b.firstName} {b.lastName} · {b.phone} · {b.email}</p>
+                <p className="booking-card__meta">
+                  {b.backpackQty} {b.backpackSize} · {b.campColor}{b.addRoaster ? ' · Charcoal roaster added' : ''}
+                </p>
+                {b.totalPrice != null && (
+                  <p className="booking-card__total">Total: ${b.totalPrice.toFixed(2)}</p>
+                )}
               </div>
 
               <div className="booking-card__side">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { apiFetch } from '../utils/api.js'
@@ -21,6 +21,14 @@ function MyBookings() {
 
   useEffect(loadBookings, [token])
 
+  const history = useMemo(() => {
+    const approved = bookings.filter((b) => b.status === 'approved')
+    return {
+      tripCount: approved.length,
+      totalSpent: approved.reduce((sum, b) => sum + (b.totalPrice || 0), 0),
+    }
+  }, [bookings])
+
   async function handleCancel(id) {
     setCancellingId(id)
     try {
@@ -40,6 +48,21 @@ function MyBookings() {
       <main className="bookings-main">
         <h1 className="bookings-title">My Bookings</h1>
 
+        {!loading && !error && bookings.length > 0 && (
+          <div className="purchase-history-summary">
+            <div>
+              <span className="purchase-history-summary__value">{history.tripCount}</span>
+              <span className="purchase-history-summary__label">
+                approved trip{history.tripCount === 1 ? '' : 's'}
+              </span>
+            </div>
+            <div>
+              <span className="purchase-history-summary__value">${history.totalSpent.toFixed(2)}</span>
+              <span className="purchase-history-summary__label">total spent</span>
+            </div>
+          </div>
+        )}
+
         {loading && <div className="state-message">Loading your bookings…</div>}
         {error && <div className="state-message">{error}</div>}
         {!loading && !error && bookings.length === 0 && (
@@ -55,6 +78,12 @@ function MyBookings() {
                   {b.nights} night{b.nights === 1 ? '' : 's'} · arriving {b.arrivalDate}
                 </p>
                 <p className="booking-card__meta">{b.firstName} {b.lastName} · {b.phone} · {b.email}</p>
+                <p className="booking-card__meta">
+                  {b.backpackQty} {b.backpackSize} · {b.campColor}{b.addRoaster ? ' · Charcoal roaster added' : ''}
+                </p>
+                {b.totalPrice != null && (
+                  <p className="booking-card__total">Total: ${b.totalPrice.toFixed(2)}</p>
+                )}
               </div>
 
               <div className="booking-card__side">

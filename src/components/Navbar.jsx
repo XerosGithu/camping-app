@@ -56,6 +56,7 @@ function Navbar() {
           <>
             <span className="navbar__greeting">Hi, {user.firstName}</span>
             <Link to="/admin" className="navbar__btn navbar__btn--ghost">Admin</Link>
+            <Link to="/admin/camps" className="navbar__btn navbar__btn--ghost">Manage Camps</Link>
             <button className="navbar__btn navbar__btn--ghost" onClick={handleLogout}>Log out</button>
             <button className="navbar__btn navbar__btn--danger" onClick={() => setShowDeleteModal(true)}>
               Delete account
@@ -67,6 +68,7 @@ function Navbar() {
           <>
             <span className="navbar__greeting">Hi, {user.firstName}</span>
             <Link to="/my-bookings" className="navbar__btn navbar__btn--ghost">My Bookings</Link>
+            <Link to="/rental-history" className="navbar__btn navbar__btn--ghost">History</Link>
             <button className="navbar__btn navbar__btn--ghost" onClick={handleLogout}>Log out</button>
             <button className="navbar__btn navbar__btn--danger" onClick={() => setShowDeleteModal(true)}>
               Delete account

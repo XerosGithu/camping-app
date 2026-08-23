@@ -1,0 +1,123 @@
+.camp-manager-page {
+  min-height: 100vh;
+  background: var(--canvas);
+}
+
+.camp-manager-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 28px 60px;
+}
+
+.camp-manager-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.camp-manager-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.camp-manager-add-btn {
+  background: var(--forest);
+  color: var(--cream);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.camp-manager-add-btn:hover {
+  background: var(--forest-deep);
+  transform: translateY(-1px);
+}
+
+.state-message {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 40px 20px;
+  font-size: 15px;
+}
+
+.camp-manager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.camp-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.camp-row__thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background-color: var(--canvas-dim);
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.camp-row__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.camp-row__info h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.camp-row__info p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 2px;
+}
+
+.camp-row__price {
+  font-family: var(--font-mono);
+  color: var(--ink) !important;
+}
+
+.camp-row__edit {
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 150ms ease;
+}
+
+.camp-row__edit:hover {
+  background: var(--canvas-dim);
+}
+
+@media (max-width: 520px) {
+  .camp-row { flex-wrap: wrap; }
+  .camp-row__edit { width: 100%; }
+}

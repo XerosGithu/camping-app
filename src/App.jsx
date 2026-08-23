@@ -7,7 +7,9 @@ import Search from './pages/Search.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import MyBookings from './pages/MyBookings.jsx'
+import RentalHistory from './pages/RentalHistory.jsx'
 import Admin from './pages/Admin.jsx'
+import CampManager from './pages/CampManager.jsx'
 
 function App() {
   return (
@@ -27,10 +29,26 @@ function App() {
             }
           />
           <Route
+            path="/rental-history"
+            element={
+              <ProtectedRoute requireRole="user">
+                <RentalHistory />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/admin"
             element={
               <ProtectedRoute requireRole="admin">
                 <Admin />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/camps"
+            element={
+              <ProtectedRoute requireRole="admin">
+                <CampManager />
               </ProtectedRoute>
             }
           />

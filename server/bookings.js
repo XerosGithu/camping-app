@@ -1,25 +1,20 @@
-let bookings = []
-let nextId = 1
+import Booking from './models/Booking.js'
 
-export const getAll = () => bookings
+export const getAll = () => Booking.find().sort({ createdAt: -1 })
 
-export const getByUser = (userId) => bookings.filter((b) => b.userId === Number(userId))
+export const getByUser = (userId) => Booking.find({ userId: String(userId) }).sort({ createdAt: -1 })
 
-export const getById = (id) => bookings.find((b) => b.id === Number(id))
+export const getById = (id) => Booking.findById(id).catch(() => null) // catches malformed ids
 
 export const create = (booking) => {
-  const newBooking = {
-    id: nextId++,
-    status: 'pending', // 'pending' | 'approved' | 'cancelled'
-    createdAt: new Date().toISOString(),
-    ...booking,
-  }
-  bookings.push(newBooking)
-  return newBooking
+  const newBooking = new Booking({ status: 'pending', ...booking })
+  return newBooking.save()
 }
 
-export const updateStatus = (id, status) => {
-  const booking = getById(id)
-  if (booking) booking.status = status
+export const updateStatus = async (id, status) => {
+  const booking = await getById(id)
+  if (!booking) return null
+  booking.status = status
+  await booking.save()
   return booking
 }
