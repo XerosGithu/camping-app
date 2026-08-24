@@ -1,17 +1,25 @@
 # React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Camping App 🏕️
 
-Currently, two official plugins are available:
+A modern campground reservation and management application built with React and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> **Note:** This project was heavily vibe-coded 🚀 and is currently in active development.
 
-## React Compiler
+## 📅 Open Source Release
+We plan to officially open-source this repository in **early-to-mid September 2026**. Stay tuned for full documentation, contribution guidelines, and code setup instructions!
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ⚡ Tech Stack & Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# camping-app" 
+This project uses Vite with HMR (Hot Module Replacement) and ESLint:
+
+* **[@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react)** (uses [Oxc](https://oxc.rs))
+* **[@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc)** (uses [SWC](https://swc.rs/))
+
+### React Compiler
+The React Compiler is not enabled by default to preserve optimal development and build performance. If you wish to add it, refer to the [React Compiler Installation Guide](https://react.dev/learn/react-compiler/installation).
+
+### ESLint Configuration
+If you plan to scale this into a production setup, we recommend configuring TypeScript with type-aware lint rules via [`typescript-eslint`](https://typescript-eslint.io).
