@@ -4,10 +4,8 @@
 
 A modern campground reservation and management application built with React and Vite.
 
-> **Note:** This project was heavily vibe-coded 🚀 and is currently in active development.
+> **Note:** This project was heavily vibe-coded 🚀
 
-## 📅 Open Source Release
-We plan to officially open-source this repository in **early-to-mid September 2026**. Stay tuned for full documentation, contribution guidelines, and code setup instructions!
 
 ---
 
